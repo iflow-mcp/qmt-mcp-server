@@ -1,5 +1,5 @@
 [project]
-name = "qmt-mcp-server"
+name = "iflow-mcp_qmt-mcp-server"
 version = "0.1.0"
 description = "MCP Server for QMT"
 readme = "README.md"
@@ -9,3 +9,6 @@ dependencies = [
     "pyyaml>=6.0.2",
     "xtquant>=241014.1.2",
 ]
+
+[project.scripts]
+qmt-mcp-server = "src.main:main"

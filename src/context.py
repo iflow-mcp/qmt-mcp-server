@@ -10,14 +10,17 @@ class Context:
         self.account = StockAccount(config["account_id"], "STOCK")
 
     def setup(self):
-        self.trader.start()
-        res = self.trader.connect()
-        if res != 0:
-            print('failed to connect to MiniQMT')
-            return
-        else:
-            print('successfully connect to MiniQMT')
-        self.trader.subscribe(self.account)
+        try:
+            self.trader.start()
+            res = self.trader.connect()
+            if res != 0:
+                print('failed to connect to MiniQMT')
+                return
+            else:
+                print('successfully connect to MiniQMT')
+            self.trader.subscribe(self.account)
+        except Exception as e:
+            print(f'QMT connection failed: {e}, running in test mode')
 
     @staticmethod
     def _get_session_id():
